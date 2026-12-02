@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: #0e1e36;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Fondo SVG completo */
+    .bg-artwork {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Barra de navegación */
+    header {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 26px 6% 20px 6%;
+    }
+
+    .logo {
+      font-size: 1.65rem;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo strong {
+      font-weight: 800;
+    }
+
+    .logo span {
+      font-weight: 400;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-right: 4%;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: opacity 0.2s ease;
+    }
+
+    nav a:hover {
+      opacity: 0.8;
+    }
+
+    .btn-signin {
+      background-color: #f3ce49;
+      color: #ffffff;
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Contenido principal izquierdo */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      max-width: 560px;
+      margin-left: 8%;
+      margin-top: 125px;
+      padding-bottom: 60px;
+    }
+
+    .subtitle {
+      color: #eec94b;
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .title {
+      color: #0b1b32;
+      font-size: 4.3rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .description {
+      color: #8f98a6;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: 32px;
+      max-width: 440px;
+    }
+
+    /* Cuadros de opciones */
+    .options-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 245px;
+      min-height: 92px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.3;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(14, 30, 54, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .option-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(14, 30, 54, 0.24);
+    }
+
+    .card-purple {
+      background-color: #872b85;
+    }
+
+    .card-navy {
+      background-color: #0b4a6f;
+    }
+
+    .option-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1024px) {
+      nav {
+        display: none;
+      }
+      .hero-content {
+        margin-top: 80px;
+        background: rgba(255, 255, 255, 0.88);
+        padding: 24px;
+        border-radius: 18px;
+        margin-right: 8%;
+      }
+      .title {
+        font-size: 3.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ilustración vectorial de fondo -->
+  <svg class="bg-artwork" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Degradado unificado del cabello / franja superior -->
+      <linearGradient id="hairWaveGrad" x1="0%" y1="0%" x2="100%" y2="35%">
+        <stop offset="0%" stop-color="#9b2886" />
+        <stop offset="50%" stop-color="#4e3078" />
+        <stop offset="82%" stop-color="#142d59" />
+        <stop offset="100%" stop-color="#091a38" />
+      </linearGradient>
+
+      <!-- Capas de ondas claras -->
+      <linearGradient id="waveLight1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#b58ec7" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#a2a6cf" stop-opacity="0.35" />
+      </linearGradient>
+
+      <linearGradient id="waveLight2" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#d2bedd" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#c6cae3" stop-opacity="0.45" />
+      </linearGradient>
+
+      <!-- Degradado planeta -->
+      <radialGradient id="planetGrad" cx="30%" cy="30%" r="70%">
+        <stop offset="0%" stop-color="#45d1d8" />
+        <stop offset="60%" stop-color="#154d75" />
+        <stop offset="100%" stop-color="#06142e" />
+      </radialGradient>
+
+      <!-- Blusa -->
+      <linearGradient id="shirtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#a83279" />
+        <stop offset="100%" stop-color="#3a2c70" />
+      </linearGradient>
+
+      <!-- Escritorio -->
+      <linearGradient id="deskGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f4ecea" />
+        <stop offset="100%" stop-color="#e5d7d5" />
+      </linearGradient>
+    </defs>
+
+    <!-- Fondo espacial derecho -->
+    <rect x="1150" y="0" width="290" height="900" fill="#061630" />
+
+    <!-- Onda translúcida inferior -->
+    <path d="M 0,145 C 130,310 380,260 620,380 C 860,500 1070,465 1190,340 L 1190,0 L 0,0 Z" fill="url(#waveLight2)" />
+
+    <!-- Onda translúcida media -->
+    <path d="M 0,95 C 165,245 420,190 660,310 C 900,430 1100,395 1230,260 L 1230,0 L 0,0 Z" fill="url(#waveLight1)" />
+
+    <!-- Planeta y estrellas en esquina superior derecha -->
+    <circle cx="1325" cy="145" r="56" fill="url(#planetGrad)" />
+    <g fill="#ffffff">
+      <path d="M1355,42 L1357,50 L1365,52 L1357,54 L1355,62 L1353,54 L1345,52 L1353,50 Z" />
+      <path d="M1385,260 L1386.5,265 L1391,266.5 L1386.5,268 L1385,273 L1383.5,268 L1379,266.5 L1383.5,265 Z" />
+      <path d="M1408,325 L1409.5,330 L1414,331.5 L1409.5,333 L1408,338 L1406.5,333 L1402,331.5 L1406.5,330 Z" />
+      <circle cx="1402" cy="115" r="2.2" />
+      <circle cx="1376" cy="235" r="1.8" />
+    </g>
+
+    <!-- Escritorio curvo -->
+    <path d="M 730,900 C 780,730 980,650 1240,660 L 1440,660 L 1440,900 Z" fill="url(#deskGrad)" />
+
+    <!-- Planta en maceta -->
+    <g transform="translate(822, 665)">
+      <path d="M22,65 C10,45 5,20 22,0 C38,20 34,45 22,65 Z" fill="#f3b23e" />
+      <path d="M22,65 C2,55 -5,38 5,22 C18,32 22,50 22,65 Z" fill="#e59824" />
+      <path d="M22,65 C42,55 49,38 39,22 C26,32 22,50 22,65 Z" fill="#f7c85c" />
+      <path d="M22,65 C5,65 -2,52 6,42 C16,48 22,58 22,65 Z" fill="#d98218" />
+      <path d="M22,65 C39,65 46,52 38,42 C28,48 22,58 22,65 Z" fill="#f3b23e" />
+      <path d="M5,64 H39 L34,102 H10 Z" fill="#c77b30" />
+      <rect x="3" y="60" width="38" height="7" rx="3" fill="#a86220" />
+    </g>
+
+    <!-- Taza de café -->
+    <g transform="translate(1100, 700)">
+      <path d="M48,10 H58 C65,10 65,28 58,28 H48" stroke="#6c7a8e" stroke-width="5" fill="none" />
+      <path d="M0,6 H50 L45,42 C44,48 6,48 5,42 Z" fill="#6c7a8e" />
+      <ellipse cx="25" cy="6" rx="25" ry="5" fill="#9fb0c7" />
+      <ellipse cx="25" cy="7" rx="20" ry="3.5" fill="#2c3e55" />
+    </g>
+
+    <!-- Monitor y teclado -->
+    <g transform="translate(882, 635)">
+      <path d="M72,95 L88,95 L96,125 L64,125 Z" fill="#46576e" />
+      <ellipse cx="80" cy="126" rx="28" ry="5" fill="#263345" />
+      <rect x="0" y="0" width="145" height="96" rx="8" fill="#172336" transform="skewY(8)" />
+      <rect x="6" y="6" width="133" height="80" rx="4" fill="#1e2d45" transform="skewY(8)" />
+      <polygon points="95,132 185,112 212,126 122,148" fill="#172336" />
+      <ellipse cx="205" cy="142" rx="14" ry="8" fill="#172336" transform="rotate(-15 205 142)" />
+    </g>
+
+    <!-- PERSONAJE + CABELLO QUE SE CONVIERTE EN LA FRANJA SUPERIOR -->
+    <g>
+      <!-- Cuello y rostro de perfil (dibujados debajo de la melena) -->
+      <path d="M 1245,565 L 1282,565 L 1290,615 L 1240,610 Z" fill="#f7b9b0" />
+      <path d="M 1224,502 C 1204,526 1205,562 1228,572 C 1252,582 1280,564 1284,534 C 1287,504 1254,480 1224,502 Z" fill="#fbc7bf" />
+
+      <!-- UNIFICACIÓN: Franja superior del menú + melena completa que cubre toda la cabeza y espalda -->
+      <path d="
+        M 0,0
+        L 1245,0
+        C 1345,75 1350,210 1285,320
+        C 1240,395 1365,455 1375,555
+        C 1382,625 1345,670 1290,670
+        L 1278,568
+        C 1272,562 1265,556 1265,546
+        C 1275,546 1280,536 1274,528
+        C 1268,520 1256,522 1250,530
+        C 1242,516 1228,508 1216,506
+        C 1215,482 1175,455 1165,415
+        C 1152,360 1185,315 1175,285
+        C 1045,355 895,395 685,290
+        C 460,175 210,200 0,38
+        Z" fill="url(#hairWaveGrad)" />
+
+      <!-- Iconos decorativos sutiles dentro de la franja/cabello -->
+      <g fill="#ffffff" opacity="0.11" font-family="Poppins, sans-serif" font-weight="800">
+        <text x="735" y="102" font-size="30">$</text>
+        <text x="1125" y="245" font-size="36">$</text>
+        <text x="1198" y="248" font-size="16">$</text>
+        <circle cx="575" cy="100" r="10" stroke="#ffffff" stroke-width="5" stroke-dasharray="4 3" fill="none" />
+        <circle cx="825" cy="142" r="7" stroke="#ffffff" stroke-width="4" stroke-dasharray="3 2" fill="none" />
+        <circle cx="940" cy="318" r="15" stroke="#ffffff" stroke-width="7" stroke-dasharray="5 4" fill="none" />
+        <circle cx="1055" cy="292" r="10" stroke="#ffffff" stroke-width="5" stroke-dasharray="4 3" fill="none" />
+        <g transform="translate(635, 115) rotate(-15)">
+          <circle cx="12" cy="12" r="10" stroke="#ffffff" stroke-width="2.5" fill="none" />
+          <rect x="8" y="22" width="8" height="5" rx="1" />
+        </g>
+        <g transform="translate(1215, 95) rotate(-15)">
+          <circle cx="14" cy="14" r="12" stroke="#ffffff" stroke-width="2.5" fill="none" />
+          <rect x="9" y="26" width="10" height="6" rx="1" />
+        </g>
+        <path d="M905,78 H935 L930,96 C928,102 912,102 910,96 Z M917,102 H923 V112 H917 Z M910,112 H930 V116 H910 Z" />
+        <path d="M790,248 H845 L836,278 C832,288 803,288 799,278 Z M812,288 H823 V304 H812 Z M800,304 H835 V310 H800 Z" />
+        <rect x="915" y="185" width="10" height="55" rx="2" transform="rotate(-40 915 185)" stroke="#ffffff" stroke-width="2.5" fill="none" />
+        <rect x="1075" y="75" width="8" height="45" rx="2" transform="rotate(35 1075 75)" stroke="#ffffff" stroke-width="2.5" fill="none" />
+        <rect x="720" y="185" width="42" height="7" rx="3" />
+        <rect x="1045" y="175" width="55" height="9" rx="4" transform="rotate(-30 1045 175)" />
+      </g>
+
+      <!-- Torso / blusa -->
+      <path d="M 1235,595 C 1285,585 1365,615 1410,690 L 1440,900 L 1220,900 L 1205,740 Z" fill="url(#shirtGrad)" />
+
+      <!-- Brazo izquierdo hacia el teclado -->
+      <path d="M 1245,620 C 1200,660 1150,715 1065,748 L 1072,775 C 1165,755 1225,710 1265,665 Z" fill="#9a2f76" />
+      <path d="M 1068,748 C 1040,750 1018,758 1005,770 C 1018,778 1045,776 1072,773 Z" fill="#fbc7bf" />
+
+      <!-- Brazo derecho hacia el mouse -->
+      <path d="M 1315,645 C 1285,710 1225,755 1130,762 L 1132,792 C 1245,795 1325,745 1365,675 Z" fill="#7c2b74" />
+      <path d="M 1132,762 C 1105,762 1085,768 1074,780 C 1088,788 1110,790 1134,790 Z" fill="#fbc7bf" />
+    </g>
+  </svg>
+
+  <!-- Barra de navegación en español de México -->
+  <header>
+    <a href="#" class="logo"><strong>Tu</strong><span>LOGO</span></a>
+    <nav>
+      <a href="#">Inicio</a>
+      <a href="#">Noticias</a>
+      <a href="#">Nosotros</a>
+      <a href="#">Eventos</a>
+      <a href="#">Galería</a>
+      <a href="#">Blog</a>
+      <a href="#">Servicios</a>
+      <a href="#">Contacto</a>
+      <a href="#" class="btn-signin">Iniciar sesión</a>
+    </nav>
+  </header>
+
+  <!-- Contenido principal izquierdo en español de México -->
+  <main class="hero-content">
+    <p class="subtitle">Soluciones Digitales</p>
+    <h1 class="title">DISEÑO<br>WEB</h1>
+    <p class="description">
+      Creamos sitios web modernos, atractivos y a la medida para impulsar tu negocio. Conecta mejor con tus clientes, haz crecer tu marca y destaca en internet desde el primer clic.
+    </p>
+
+    <!-- Dos cuadros restaurados -->
+    <div class="options-grid">
+      <a href="#" class="option-card card-purple">
+        <svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+        <span>Fidelización de<br>clientes</span>
+      </a>
+
+      <a href="#" class="option-card card-navy">
+        <svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="7" y1="17" x2="17" y2="7"/>
+          <polyline points="7 7 17 7 17 17"/>
+        </svg>
+        <span>Ventas cruzadas</span>
+      </a>
+    </div>
+  </main>
+
+</body>
+</html>
